@@ -11,6 +11,7 @@
 - [composer-PHPUnit-ThinkPHP](https://github.com/aogg/composer-PHPUnit-ThinkPHP) 
 - [docker-finderweb](https://github.com/aogg/docker-finderweb)
 - [proxy-cache](https://github.com/aogg/proxy-cache)
+- [php-ext-mysql-extend](https://github.com/aogg/php-ext-mysql-extend)
 
 
 # fork后定制项目

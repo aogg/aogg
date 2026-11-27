@@ -1,8 +1,4 @@
-<div align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tabs/tab-zh-active-dark.svg"><img alt="中文（当前语言）" src="./assets/tabs/tab-zh-active-light.svg" width="84"></picture>&nbsp;<a href="./README_EN.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tabs/tab-en-link-dark.svg"><img alt="English" src="./assets/tabs/tab-en-link-light.svg" width="84"></picture></a>
-</div>
 
-<br>
 
 <div align="center">
   <picture>

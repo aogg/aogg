@@ -55,6 +55,6 @@
   <sub>
     本页所有图表均为手写 SVG（无图片、无 JavaScript），由 <a href="./.github/workflows/refresh.yml">定时 GitHub Action</a>
     每日从 GitHub API 拉取真实数据自动重建，深色 / 浅色模式自适应。<br>
-    数据来源：GitHub REST / GraphQL API · 切换语言：<a href="./README_EN.md">English</a>
+    数据来源：GitHub REST / GraphQL API ·
   </sub>
 </div>

@@ -1,0 +1,57 @@
+name: Refresh profile assets
+
+# 每天定时从 GitHub API 拉真实数据重建 assets/ 下的 SVG 资产：
+# - schedule：错开整点，避开 GitHub 定时任务高峰
+# - workflow_dispatch：允许手动触发
+# - push：脚本或本工作流变更时立即重建
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/refresh.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-profile-assets
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # token 优先级在脚本内处理：GH_PAT(建议带 read:user，可拉全量贡献日历)
+      # > 内置 GITHUB_TOKEN > 匿名。没有 GH_PAT 时用内置 token 继续跑，
+      # 贡献热力自动降级为「近 30 天公开活动」条形图，刷新永远不会因缺 token 失败。
+      - name: Fetch GitHub data (REST + optional GraphQL)
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/fetch-data.mjs
+
+      - name: Build SVG assets
+        run: node scripts/build.mjs
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          # 数据没变就不提交，避免每天刷一条空 commit
+          if git diff --staged --quiet; then
+            echo "No change, skip commit."
+          else
+            git commit -m "chore(assets): 定时刷新主页数据资产"
+            git push
+          fi

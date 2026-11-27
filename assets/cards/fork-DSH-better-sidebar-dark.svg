@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="78" viewBox="0 0 300 78" fill="none" role="img" aria-label="Fork DSH-better-sidebar — aogg定制  ，，开放的侧边栏底座，支持三方拓展注册新侧边栏页面。内置文件渲染编辑/终端/侧边对话/Git/子代理页面 ｜ Open sidebar foundation, supports third-party extensions to register new sidebar pages. Built-in file rendering/editing, terminal, side chat, Git, and sub-agent pages. · ★ 0">
+<defs><linearGradient id="gfD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a22"/><stop offset="1" stop-color="#10151c"/></linearGradient></defs>
+<style>
+text{-webkit-font-smoothing:antialiased}
+.fi{opacity:0;animation:fi .5s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hc{opacity:0;animation:hp .35s cubic-bezier(.34,1.4,.64,1) forwards;transform-origin:center;transform-box:fill-box}
+@keyframes hp{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+</style>
+<rect x="0.5" y="0.5" width="299" height="77" rx="10" fill="url(#gfD)" stroke="#262d36"/>
+<text x="20" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#e6edf3">DSH-better-sidebar</text>
+<text x="224" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#e3b341" text-anchor="end">★ 0</text>
+<rect x="234" y="17" width="46" height="17" rx="8.5" fill="none" stroke="#262d36"/>
+<text x="257" y="29.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#8b949e" text-anchor="middle">Fork</text>
+<text x="20" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.8" fill="#8b949e">aogg定制…</text>
+</svg>

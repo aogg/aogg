@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="116" viewBox="0 0 300 116" fill="none" role="img" aria-label="php-ext-mysql-extend — PHP 扩展：在新版 PHP 上兼容旧版 mysql_* 函数 · ★ 0">
+<defs><linearGradient id="gcL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f6f8fa"/></linearGradient><linearGradient id="gtL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0969da"/><stop offset="1" stop-color="#8250df"/></linearGradient></defs>
+<style>
+text{-webkit-font-smoothing:antialiased}
+.fi{opacity:0;animation:fi .5s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hc{opacity:0;animation:hp .35s cubic-bezier(.34,1.4,.64,1) forwards;transform-origin:center;transform-box:fill-box}
+@keyframes hp{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+</style>
+<rect x="0.5" y="0.5" width="299" height="115" rx="10" fill="url(#gcL)" stroke="#d0d7de"/>
+<text x="20" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="600" fill="#1f2328">php-ext-mysql-extend</text>
+<text x="280" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#9a6700" text-anchor="end">★ 0</text>
+<text x="20" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#57606a">PHP 扩展：在新版 PHP 上兼容旧版 mysql_* 函数</text>
+<path d="M266 98 h13 m-5 -5 l5 5 -5 5" stroke="#0969da" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

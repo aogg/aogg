@@ -1,0 +1,302 @@
+{
+  "generatedAt": "2026-11-27T03:39:52.124Z",
+  "user": {
+    "login": "aogg",
+    "publicRepos": 57,
+    "followers": 2,
+    "createdAt": "2014-10-02T14:56:38Z"
+  },
+  "repos": {
+    "main": [
+      {
+        "name": "docker-php-nginx",
+        "url": "https://github.com/aogg/docker-php-nginx",
+        "stars": 3,
+        "description": "php-nginx image based on webdevops/php-nginx (Contains mysql.so php extensions) （如：增加mysql.so，支持旧框架）",
+        "descSource": "api"
+      },
+      {
+        "name": "dockerfiles",
+        "url": "https://github.com/aogg/dockerfiles",
+        "stars": 2,
+        "description": "各种dockerfile",
+        "descSource": "api"
+      },
+      {
+        "name": "phpstorm-plugin-get-set",
+        "url": "https://github.com/aogg/phpstorm-plugin-get-set",
+        "stars": 0,
+        "description": "phpstorm插件  get方法和set方法根据规则显示hints标签",
+        "descSource": "api"
+      },
+      {
+        "name": "phpstorm-plugin-core-search",
+        "url": "https://github.com/aogg/phpstorm-plugin-core-search",
+        "stars": 0,
+        "description": "搜索符合标签组的方法，通过\"@core 标签\"",
+        "descSource": "api"
+      },
+      {
+        "name": "copy-git-ignore",
+        "url": "https://github.com/aogg/copy-git-ignore",
+        "stars": 0,
+        "description": "备份git忽略文件",
+        "descSource": "api"
+      },
+      {
+        "name": "sqlLogProxy",
+        "url": "https://github.com/aogg/sqlLogProxy",
+        "stars": 0,
+        "description": "记录并分析 SQL 流量的代理工具",
+        "descSource": "fallback"
+      },
+      {
+        "name": "tcp-proxy-base64",
+        "url": "https://github.com/aogg/tcp-proxy-base64",
+        "stars": 0,
+        "description": "tcp端口代理，日志输出base64的来回内容",
+        "descSource": "api"
+      },
+      {
+        "name": "composer-PHPUnit-ThinkPHP",
+        "url": "https://github.com/aogg/composer-PHPUnit-ThinkPHP",
+        "stars": 2,
+        "description": "ThinkPHP6 use PHPUnit",
+        "descSource": "api"
+      },
+      {
+        "name": "docker-finderweb",
+        "url": "https://github.com/aogg/docker-finderweb",
+        "stars": 14,
+        "description": "Web实时日志输出查看管理系统，并有tail，less等功能  docker版finderweb",
+        "descSource": "api"
+      },
+      {
+        "name": "proxy-cache",
+        "url": "https://github.com/aogg/proxy-cache",
+        "stars": 1,
+        "description": "访问后会缓存起来，支持多节点负载均衡",
+        "descSource": "api"
+      },
+      {
+        "name": "php-ext-mysql-extend",
+        "url": "https://github.com/aogg/php-ext-mysql-extend",
+        "stars": 0,
+        "description": "PHP 扩展：在新版 PHP 上兼容旧版 mysql_* 函数",
+        "descSource": "fallback"
+      }
+    ],
+    "fork": [
+      {
+        "name": "dsh-git-idea",
+        "url": "https://github.com/aogg/dsh-git-idea",
+        "stars": 0,
+        "description": "aogg修改   A git panel inside the DSH session: repository chip, branch tree, commit graph, working tree and commit detail, Settings page, and 8 git model tools.",
+        "descSource": "api"
+      },
+      {
+        "name": "SNIProxy",
+        "url": "https://github.com/aogg/SNIProxy",
+        "stars": 0,
+        "description": "根据dns返回的多个host自动重试   https://github.com/XIU2/SNIProxy  🧷 自用的简单 SNIProxy（常用于网站负载均衡、基于域名(SNI)的端口转发等",
+        "descSource": "api"
+      },
+      {
+        "name": "DSH-better-sidebar",
+        "url": "https://github.com/aogg/DSH-better-sidebar",
+        "stars": 0,
+        "description": "aogg定制  ，，开放的侧边栏底座，支持三方拓展注册新侧边栏页面。内置文件渲染编辑/终端/侧边对话/Git/子代理页面 ｜ Open sidebar foundation, supports third-party extensions to register new sidebar pages. Built-in file rendering/editing, terminal, side chat, Git, and sub-agent pages.",
+        "descSource": "api"
+      },
+      {
+        "name": "dsh-resume-on-restart",
+        "url": "https://github.com/aogg/dsh-resume-on-restart",
+        "stars": 0,
+        "description": "支持docker容器内   DSH 插件：重启后自动唤醒 agent 并投递信息性消息，agent 自主决定是否恢复工作",
+        "descSource": "api"
+      },
+      {
+        "name": "dsh-im",
+        "url": "https://github.com/aogg/dsh-im",
+        "stars": 0,
+        "description": "aogg定制，，，通过扫码或机器人凭据把IM机器人接入DeepSeek Harness（支持飞书、微信、钉钉、企业微信、QQ、Slack、Telegram、Discord和WhatsApp）。 Connect IM bots to DeepSeek Harness via QR code or credentials (9 channels).",
+        "descSource": "api"
+      },
+      {
+        "name": "WebAI2API",
+        "url": "https://github.com/aogg/WebAI2API",
+        "stars": 0,
+        "description": "aogg 定制 WebAI2API: 基于 Camoufox 的网页 AI 转 API 工具，支持 LMArena/Gemini等，多窗口并发与账号隔离。 | Web AI to OpenAI API via Camoufox. Supports LMArena/Gemini and more, multi-window concurrency & account isolation.",
+        "descSource": "api"
+      },
+      {
+        "name": "opencode-to-openai",
+        "url": "https://github.com/aogg/opencode-to-openai",
+        "stars": 0,
+        "description": "opencode-to-openai",
+        "descSource": "api"
+      }
+    ]
+  },
+  "starsTotal": 22,
+  "missing": [
+    "sqlLogProxy"
+  ],
+  "activity": {
+    "publicEvents": 118,
+    "totalPushes": 78,
+    "peakHourUtc8": 15,
+    "hourHistogram": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      8,
+      5,
+      8,
+      4,
+      4,
+      5,
+      11,
+      9,
+      7,
+      6,
+      6,
+      3,
+      1,
+      0,
+      0
+    ],
+    "bars30": [
+      {
+        "date": "2026-10-29",
+        "commits": 0
+      },
+      {
+        "date": "2026-10-30",
+        "commits": 0
+      },
+      {
+        "date": "2026-10-31",
+        "commits": 4
+      },
+      {
+        "date": "2026-11-01",
+        "commits": 0
+      },
+      {
+        "date": "2026-11-02",
+        "commits": 1
+      },
+      {
+        "date": "2026-11-03",
+        "commits": 2
+      },
+      {
+        "date": "2026-11-04",
+        "commits": 0
+      },
+      {
+        "date": "2026-11-05",
+        "commits": 2
+      },
+      {
+        "date": "2026-11-06",
+        "commits": 16
+      },
+      {
+        "date": "2026-11-07",
+        "commits": 14
+      },
+      {
+        "date": "2026-11-08",
+        "commits": 0
+      },
+      {
+        "date": "2026-11-09",
+        "commits": 2
+      },
+      {
+        "date": "2026-11-10",
+        "commits": 4
+      },
+      {
+        "date": "2026-11-11",
+        "commits": 2
+      },
+      {
+        "date": "2026-11-12",
+        "commits": 0
+      },
+      {
+        "date": "2026-11-13",
+        "commits": 6
+      },
+      {
+        "date": "2026-11-14",
+        "commits": 3
+      },
+      {
+        "date": "2026-11-15",
+        "commits": 0
+      },
+      {
+        "date": "2026-11-16",
+        "commits": 0
+      },
+      {
+        "date": "2026-11-17",
+        "commits": 1
+      },
+      {
+        "date": "2026-11-18",
+        "commits": 0
+      },
+      {
+        "date": "2026-11-19",
+        "commits": 0
+      },
+      {
+        "date": "2026-11-20",
+        "commits": 3
+      },
+      {
+        "date": "2026-11-21",
+        "commits": 5
+      },
+      {
+        "date": "2026-11-22",
+        "commits": 0
+      },
+      {
+        "date": "2026-11-23",
+        "commits": 2
+      },
+      {
+        "date": "2026-11-24",
+        "commits": 4
+      },
+      {
+        "date": "2026-11-25",
+        "commits": 1
+      },
+      {
+        "date": "2026-11-26",
+        "commits": 0
+      },
+      {
+        "date": "2026-11-27",
+        "commits": 0
+      }
+    ]
+  },
+  "contrib": {
+    "mode": "rest",
+    "reason": "no-token"
+  }
+}

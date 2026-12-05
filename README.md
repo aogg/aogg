@@ -47,6 +47,9 @@
   <a href="https://github.com/aogg/dsh-im"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/fork-dsh-im-dark.svg"><img alt="Fork dsh-im — aogg定制，通过扫码或机器人凭据把 IM 机器人接入 DeepSeek Harness（支持飞书、微信、钉钉、企业微信、QQ、Slack、Telegram、Discord 和 WhatsApp）" src="./assets/cards/fork-dsh-im-light.svg" width="300"></picture></a>
   <a href="https://github.com/aogg/WebAI2API"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/fork-WebAI2API-dark.svg"><img alt="Fork WebAI2API — aogg 定制，基于 Camoufox 的网页 AI 转 API 工具，支持 LMArena/Gemini 等，多窗口并发与账号隔离" src="./assets/cards/fork-WebAI2API-light.svg" width="300"></picture></a>
   <a href="https://github.com/aogg/opencode-to-openai"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/fork-opencode-to-openai-dark.svg"><img alt="Fork opencode-to-openai — opencode-to-openai" src="./assets/cards/fork-opencode-to-openai-light.svg" width="300"></picture></a>
+
+    <a href="https://github.com/aogg/dsh-vault-wall"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/fork-opencode-to-openai-dark.svg"><img alt="Fork dsh-vault-wall — dsh-vault-wall" src="./assets/cards/fork-opencode-to-openai-light.svg" width="300"></picture></a>
+
 </div>
 
 <br>

@@ -120,8 +120,8 @@
         {
           "repo": "dsh-vault-wall",
           "desc": {
-            "zh": "dsh-vault-wall",
-            "en": "dsh-vault-wall"
+            "zh": "DSH 插件：按路径隐藏/拦截敏感文件，给 AI 代理加隐私与人工确认护栏",
+            "en": "DSH plugin: hide or block sensitive paths from AI agents — privacy, sandboxing and human-in-the-loop guardrails"
           }
         }
       ]

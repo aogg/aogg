@@ -2,6 +2,7 @@
 /**
  * 拉取 GitHub 公开数据并写入 assets/data.json（零依赖 vanilla Node，>= 20）
  *
+ * 仓库清单不再写死：完全来自 profile.json（加项目只改 profile.json 一行）。
  * 数据来源：
  * - REST /users/<user>            → 公开仓库数 / follower 数 / 注册时间
  * - REST /users/<user>/repos      → 全部公开仓库的描述与 star 数
@@ -19,61 +20,23 @@ import { fileURLToPath } from 'node:url';
 import https from 'node:https';
 import http from 'node:http';
 import tls from 'node:tls';
+import { loadProfile, visibleItems } from './lib/config.mjs';
 
-const USER = 'aogg';
-const OUT_DIR = fileURLToPath(new URL('../assets/', import.meta.url));
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
+const OUT_DIR = `${ROOT}assets/`;
 const OUT_FILE = `${OUT_DIR}data.json`;
 const TZ8_MS = 8 * 60 * 60 * 1000; // UTC+8（提交时钟按北京时间展示）
 
-// ////////////////  准备数据：仓库清单与兜底描述  ////////////////
+// ////////////////  准备数据：仓库清单全部来自 profile.json  ////////////////
 
-// 「我的项目」11 个 —— 一个都不能丢
-const MAIN_REPOS = [
-  'docker-php-nginx',
-  'dockerfiles',
-  'phpstorm-plugin-get-set',
-  'phpstorm-plugin-core-search',
-  'copy-git-ignore',
-  'sqlLogProxy',
-  'tcp-proxy-base64',
-  'composer-PHPUnit-ThinkPHP',
-  'docker-finderweb',
-  'proxy-cache',
-  'php-ext-mysql-extend',
-];
-
-// 「fork 后定制」7 个
-const FORK_REPOS = [
-  'dsh-git-idea',
-  'SNIProxy',
-  'DSH-better-sidebar',
-  'dsh-resume-on-restart',
-  'dsh-im',
-  'WebAI2API',
-  'opencode-to-openai',
-];
-
-// API description 为空时使用的兜底中文描述（key 用小写仓库名匹配）
-const FALLBACK_DESC = {
-  'docker-php-nginx': '开箱即用的 PHP + Nginx Docker 开发环境',
-  'dockerfiles': '常用服务的一揽子 Dockerfile 集合',
-  'phpstorm-plugin-get-set': 'PhpStorm 插件：快速生成并跳转 getter / setter',
-  'phpstorm-plugin-core-search': 'PhpStorm 插件：IDE 内快速检索框架核心源码',
-  'copy-git-ignore': '一键复制常用 .gitignore 模板的小工具',
-  'sqllogproxy': '记录并分析 SQL 流量的代理工具',
-  'tcp-proxy-base64': '基于 Base64 编码的 TCP 隧道转发工具',
-  'composer-phpunit-thinkphp': '让 ThinkPHP 项目通过 Composer 无缝运行 PHPUnit',
-  'docker-finderweb': 'FinderWeb 文件管理的 Docker 化部署',
-  'proxy-cache': '带缓存能力的通用代理组件',
-  'php-ext-mysql-extend': 'PHP 扩展：在新版 PHP 上兼容旧版 mysql_* 函数',
-  'dsh-git-idea': 'DSH 的 IntelliJ 平台 Git 增强插件（fork 定制）',
-  'sniproxy': '按 SNI 域名分流转发的轻量代理（fork 定制）',
-  'dsh-better-sidebar': 'DSH 侧边栏增强（fork 定制）',
-  'dsh-resume-on-restart': 'DSH 重启后自动恢复会话（fork 定制）',
-  'dsh-im': 'DSH 的 IM 消息通知渠道（fork 定制）',
-  'webai2api': '网页版 AI 转 OpenAI 兼容 API（fork 定制）',
-  'opencode-to-openai': 'OpenCode 转 OpenAI 兼容接口（fork 定制）',
-};
+const cfg = loadProfile(ROOT);
+const USER = cfg.site.user;
+/** 去重后的仓库清单（保持 profile.json 中的顺序） */
+const REPOS = [...new Map(
+  visibleItems(cfg)
+    .filter((item) => item.repo)
+    .map((item) => [item.repo.toLowerCase(), { name: item.repo, url: item.url }]),
+).values()];
 
 // ////////////////  工具方法  ////////////////
 
@@ -91,7 +54,6 @@ function getProxyUrl() {
 /** 通过 HTTP 代理对目标发起 CONNECT 隧道，返回升级后的 TLS socket */
 function tunnelThroughProxy(proxyUrl, targetHost) {
   return new Promise((resolve, reject) => {
-    // 校验参数 -> 发起 CONNECT -> 升级 TLS -> 返回 socket
     const u = new URL(proxyUrl);
     const headers = {};
     if (u.username || u.password) {
@@ -127,7 +89,6 @@ const sleep = (ms) => new Promise((r) => { setTimeout(r, ms); });
  * 失败时抛错（含限流 403），由调用方决定是否降级
  */
 async function httpsJson(url, opts = {}, attempt = 1) {
-  // 校验参数 -> 建立连接（直连或代理隧道）-> 收响应 -> 整理返回
   const u = new URL(url);
   const proxy = getProxyUrl();
   const reqOpts = {
@@ -154,17 +115,14 @@ async function httpsJson(url, opts = {}, attempt = 1) {
     req.end();
   });
 
-  // 跟随重定向（最多 3 跳）
   if ((res.status === 301 || res.status === 302) && res.headers.location && attempt < 3) {
     return httpsJson(new URL(res.headers.location, url).toString(), opts, attempt + 1);
   }
-  // 限流：明确报错，不打无意义重试
   if (res.status === 403 && Number(res.headers['x-ratelimit-remaining']) === 0) {
     const resetAt = res.headers['x-ratelimit-reset']
       ? new Date(Number(res.headers['x-ratelimit-reset']) * 1000).toISOString() : 'unknown';
     throw new Error(`GitHub API 限流（403 rate limit 用尽，重置于 ${resetAt}）`);
   }
-  // 5xx 指数退避重试
   if (res.status >= 500 && attempt < 3) {
     await sleep(1200 * attempt);
     return httpsJson(url, opts, attempt + 1);
@@ -294,13 +252,11 @@ function buildCalendarWeeks(daysByDate, endDateStr) {
   const dates = Object.keys(daysByDate).sort();
   if (dates.length === 0) return { weeks: [], levels: [] };
 
-  // 四分位阈值（只在非零值上计算）
   const nonzero = dates.map((d) => daysByDate[d]).filter((v) => v > 0).sort((a, b) => a - b);
   const q = (p) => (nonzero.length ? nonzero[Math.min(nonzero.length - 1, Math.floor(p * nonzero.length))] : 1);
   const t1 = q(0.25); const t2 = q(0.5); const t3 = q(0.75);
   const levelOf = (c) => (c <= 0 ? 0 : c <= t1 ? 1 : c <= t2 ? 2 : c <= t3 ? 3 : 4);
 
-  // 生成从「最近一个周日」往前推 52 周的日期序列（不足补齐，未来日期留空）
   const end = new Date(`${endDateStr}T00:00:00Z`);
   const start = new Date(end.getTime() - 363 * 86400000);
   start.setTime(start.getTime() - start.getUTCDay() * 86400000); // 对齐到周日
@@ -319,7 +275,6 @@ function buildCalendarWeeks(daysByDate, endDateStr) {
     weeks.push(week);
   }
 
-  // 最长连击 / 有提交天数
   let streak = 0; let best = 0; let active = 0;
   for (const date of dates) {
     if ((daysByDate[date] || 0) > 0) { streak++; best = Math.max(best, streak); active++; } else streak = 0;
@@ -333,65 +288,57 @@ async function main() {
   const token = getToken();
   const usingToken = token ? (process.env.GH_PAT ? 'GH_PAT' : 'GITHUB_TOKEN') : '匿名';
   console.log(`[fetch] token 模式: ${usingToken}${getProxyUrl() ? `，代理: ${getProxyUrl()}` : '，直连'}`);
+  console.log(`[fetch] profile.json 仓库清单 ${REPOS.length} 个`);
 
-  // ////////////////  准备数据（REST 主流程）  ////////////////
-  console.log('[fetch] REST /users/aogg ...');
+  console.log(`[fetch] REST /users/${USER} ...`);
   const user = await fetchUser();
   console.log(`[fetch] 公开仓库 ${user.publicRepos}，followers ${user.followers}`);
 
-  console.log('[fetch] REST /users/aogg/repos ...');
+  console.log(`[fetch] REST /users/${USER}/repos ...`);
   const repoMap = await fetchAllRepos();
   console.log(`[fetch] 公开仓库列表拿到 ${Object.keys(repoMap).length} 个`);
 
-  // 组装两个板块的卡片数据（缺的仓库单独补拉；仍缺则占位，链接绝不能丢）
+  // 组装配置里每个仓库的卡片数据（列表页缺的单独补拉；仍缺则占位，链接绝不能丢）
   const missing = [];
-  const buildRepos = async (names) => {
-    const out = [];
-    for (const name of names) {
-      const hit = repoMap[String(name).toLowerCase()];
-      if (hit) {
-        out.push({
-          name,
-          url: `https://github.com/aogg/${name}`,
-          stars: hit.stars,
-          description: hit.description || FALLBACK_DESC[String(name).toLowerCase()] || name,
-          descSource: hit.description ? 'api' : 'fallback',
-        });
-        continue;
-      }
-      console.warn(`[fetch] 列表页未找到 ${name}，单独补拉 /repos/aogg/${name} ...`);
-      try {
-        const r = await httpsJson(`https://api.github.com/repos/${USER}/${name}`);
-        out.push({
-          name,
-          url: r.html_url || `https://github.com/aogg/${name}`,
-          stars: r.stargazers_count || 0,
-          description: r.description || FALLBACK_DESC[String(name).toLowerCase()] || name,
-          descSource: r.description ? 'api' : 'fallback',
-        });
-      } catch (e) {
-        console.warn(`[fetch] 补拉 ${name} 失败（${e.message}），使用兜底占位，卡片照常生成`);
-        missing.push(name);
-        out.push({
-          name,
-          url: `https://github.com/aogg/${name}`,
-          stars: 0,
-          description: FALLBACK_DESC[String(name).toLowerCase()] || name,
-          descSource: 'fallback',
-        });
-      }
+  const repos = {};
+  for (const item of REPOS) {
+    const hit = repoMap[item.name.toLowerCase()];
+    if (hit) {
+      repos[item.name.toLowerCase()] = {
+        name: item.name,
+        url: item.url,
+        stars: hit.stars,
+        description: hit.description,
+      };
+      continue;
     }
-    return out;
-  };
-  const mainRepos = await buildRepos(MAIN_REPOS);
-  const forkRepos = await buildRepos(FORK_REPOS);
-  const starsTotal = [...mainRepos, ...forkRepos].reduce((s, r) => s + r.stars, 0);
+    console.warn(`[fetch] 列表页未找到 ${item.name}，单独补拉 /repos/${USER}/${item.name} ...`);
+    try {
+      const r = await httpsJson(`https://api.github.com/repos/${USER}/${item.name}`);
+      repos[item.name.toLowerCase()] = {
+        name: item.name,
+        url: r.html_url || item.url,
+        stars: r.stargazers_count || 0,
+        description: r.description || '',
+      };
+    } catch (e) {
+      console.warn(`[fetch] 补拉 ${item.name} 失败（${e.message}），使用占位数据，卡片照常生成`);
+      missing.push(item.name);
+      repos[item.name.toLowerCase()] = {
+        name: item.name,
+        url: item.url,
+        stars: 0,
+        description: '',
+      };
+    }
+  }
+  const starsTotal = Object.values(repos).reduce((sum, r) => sum + r.stars, 0);
 
-  console.log('[fetch] REST /users/aogg/events/public ...');
+  console.log(`[fetch] REST /users/${USER}/events/public ...`);
   const activity = await fetchActivity();
   console.log(`[fetch] 公开事件 ${activity.publicEvents} 条，提交 ${activity.totalPushes} 次，峰值时段 ${activity.peakHourUtc8 === null ? '无' : `${activity.peakHourUtc8}:00(UTC+8)`}`);
 
-  // ////////////////  贡献日历（GraphQL 可选，失败降级）  ////////////////
+  // 贡献日历（GraphQL 可选，失败降级）
   let contrib;
   if (token) {
     try {
@@ -417,11 +364,10 @@ async function main() {
     contrib = { mode: 'rest', reason: 'no-token' };
   }
 
-  // ////////////////  返回整理 & 落盘  ////////////////
   const data = {
     generatedAt: new Date().toISOString(),
     user,
-    repos: { main: mainRepos, fork: forkRepos },
+    repos,
     starsTotal,
     missing,
     activity,

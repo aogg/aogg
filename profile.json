@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "_comment": "唯一数据入口：加项目 = 在 groups[].items 里加一行 {\"repo\": \"xxx\"}，然后本地重建。以 _ 开头的键是注释，构建时忽略。",
+  "site": {
+    "user": "aogg",
+    "repo": "aogg",
+    "branch": "main",
+    "defaultLocale": "zh",
+    "files": {
+      "zh": "README.md",
+      "en": "README_EN.md"
+    },
+    "tabs": false,
+    "imageMode": "relative"
+  },
+  "banner": {
+    "tagline": {
+      "zh": "用 PHP 与 Docker 打造顺手的工具链",
+      "en": "Handy toolchain built with PHP and Docker"
+    },
+    "sub": {
+      "zh": "代理转发 · IDE 插件 · 开发环境 · 效率小工具",
+      "en": "Proxy forwarding · IDE plugins · Dev environments · Small utilities"
+    }
+  },
+  "stats": {
+    "starsLabel": "Star · 精选 {count} 仓库"
+  },
+  "defaults": {
+    "card": "main",
+    "layout": "cards",
+    "showStars": "auto",
+    "compat": {
+      "adoptMarkdownList": true
+    }
+  },
+  "groups": [
+    {
+      "id": "mine",
+      "title": {
+        "zh": "",
+        "en": "My Projects"
+      },
+      "layout": "cards",
+      "card": "main",
+      "order": 1,
+      "items": [
+        {
+          "repo": "docker-php-nginx"
+        },
+        {
+          "repo": "dockerfiles"
+        },
+        {
+          "repo": "phpstorm-plugin-get-set"
+        },
+        {
+          "repo": "phpstorm-plugin-core-search"
+        },
+        {
+          "repo": "copy-git-ignore"
+        },
+        {
+          "repo": "sqlLogProxy",
+          "desc": {
+            "zh": "记录并分析 SQL 流量的代理工具"
+          }
+        },
+        {
+          "repo": "tcp-proxy-base64"
+        },
+        {
+          "repo": "composer-PHPUnit-ThinkPHP"
+        },
+        {
+          "repo": "docker-finderweb"
+        },
+        {
+          "repo": "proxy-cache"
+        },
+        {
+          "repo": "php-ext-mysql-extend",
+          "desc": {
+            "zh": "PHP 扩展：在新版 PHP 上兼容旧版 mysql_* 函数"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fork",
+      "title": {
+        "zh": "Fork 后定制",
+        "en": "Forked & Customized"
+      },
+      "layout": "cards",
+      "card": "fork",
+      "order": 2,
+      "items": [
+        {
+          "repo": "dsh-git-idea"
+        },
+        {
+          "repo": "SNIProxy"
+        },
+        {
+          "repo": "DSH-better-sidebar"
+        },
+        {
+          "repo": "dsh-resume-on-restart"
+        },
+        {
+          "repo": "dsh-im"
+        },
+        {
+          "repo": "WebAI2API"
+        },
+        {
+          "repo": "opencode-to-openai"
+        },
+        {
+          "repo": "dsh-vault-wall",
+          "desc": {
+            "zh": "dsh-vault-wall",
+            "en": "dsh-vault-wall"
+          }
+        }
+      ]
+    }
+  ]
+}

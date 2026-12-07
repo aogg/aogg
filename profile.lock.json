@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "regions": {
+    "README.md": {
+      "banner": "d43147a3a10fe50fb8edd4137513069c6d19e89a303147552eea7410d7500070",
+      "stats": "adee55523e2d15bcfe8738bae96380cf1a7d1c0aed2b5741eeeec8bc7571c06d",
+      "group:mine": "7460dcda2c6eb0629e438f22aa7324fc7cf73a6d7dce8f34cbd2145415a06cc8",
+      "group:fork": "42de56b1206366cafd799cc5e512cfc2743ba14cfb16c43799332f41df990fe1"
+    }
+  },
+  "overlays": {}
+}

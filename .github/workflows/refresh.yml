@@ -1,9 +1,10 @@
 name: Refresh profile assets
 
-# 每天定时从 GitHub API 拉真实数据重建 assets/ 下的 SVG 资产：
+# 每天定时从 GitHub API 拉真实数据重建 assets/ 下的 SVG 资产与 README 标记区：
 # - schedule：错开整点，避开 GitHub 定时任务高峰
 # - workflow_dispatch：允许手动触发
-# - push：脚本或本工作流变更时立即重建
+# - push：脚本 / 配置 / README / 本工作流变更时立即重建
+# 防止 bot 的提交再次触发本工作流（自触发守卫见 jobs.refresh.if）
 on:
   schedule:
     - cron: "17 3 * * *"
@@ -12,6 +13,10 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
+      - "profile.json"
+      - "profile.lock.json"
+      - "README.md"
+      - "README_EN.md"
       - ".github/workflows/refresh.yml"
 
 permissions:
@@ -23,6 +28,8 @@ concurrency:
 
 jobs:
   refresh:
+    # 防自触发：由 bot 自己 push 的资产提交不再触发新一轮（schedule / 手动触发不受影响）
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,20 +41,22 @@ jobs:
       # token 优先级在脚本内处理：GH_PAT(建议带 read:user，可拉全量贡献日历)
       # > 内置 GITHUB_TOKEN > 匿名。没有 GH_PAT 时用内置 token 继续跑，
       # 贡献热力自动降级为「近 30 天公开活动」条形图，刷新永远不会因缺 token 失败。
+      # 仓库清单来自 profile.json，无需改脚本。
       - name: Fetch GitHub data (REST + optional GraphQL)
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/fetch-data.mjs
 
-      - name: Build SVG assets
+      - name: Build SVG assets and README regions
         run: node scripts/build.mjs
 
       - name: Commit if changed
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/
+          git add assets/ profile.lock.json README.md
+          if [ -f README_EN.md ]; then git add README_EN.md; fi
           # 数据没变就不提交，避免每天刷一条空 commit
           if git diff --staged --quiet; then
             echo "No change, skip commit."

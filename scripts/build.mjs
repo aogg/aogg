@@ -244,7 +244,11 @@ function adoptOverlays(lock, adoptions) {
     }
     overlays[groupId] = kept;
     warnings.push(`${adoption.file}:${adoption.line} 采纳手写列表 ${adoption.key}（${adoption.items.length} 条），已写入 profile.lock.json 的 overlays.${groupId}`);
-    warnings.push(`  建议迁移到 profile.json：${JSON.stringify(adoption.items.map((item) => ({ repo: item.name, url: item.url })))}`);
+    const suggested = adoption.items.map((item) => {
+      const repo = (item.url.match(/^https?:\/\/github\.com\/[^/]+\/([^/?#]+)/i) || [])[1] || item.name;
+      return { repo, url: item.url };
+    });
+    warnings.push(`  建议迁移到 profile.json：${JSON.stringify(suggested)}`);
   }
   lock.overlays = overlays;
   for (const adoption of adoptions) {
@@ -292,10 +296,12 @@ function main() {
     if (check.errors.length > 0) {
       fail(`${readme.file} 重建后结构异常：\n${check.errors.map((e) => `  ${readme.file}:${e}`).join('\n')}`);
     }
+    const lineOf = new Map(check.regions.map((region) => [region.key, region.start + 1]));
     const actual = check.regions.map((region) => region.key).filter((key) => generated.order.includes(key));
     const expected = generated.order.filter((key) => actual.includes(key));
     if (actual.join('|') !== expected.join('|')) {
-      fail(`${readme.file} 标记区顺序与 profile.json 不一致：\n  实际 ${actual.join(' -> ')}\n  期望 ${expected.join(' -> ')}`);
+      const actualText = actual.map((key) => `${readme.file}:${lineOf.get(key) ?? '?'} ${key}`).join(' -> ');
+      fail(`${readme.file} 标记区顺序与 profile.json 不一致：\n  实际 ${actualText}\n  期望 ${expected.join(' -> ')}`);
     }
     return { ...readme, nextText };
   });
@@ -312,8 +318,14 @@ function main() {
     process.exit(1);
   }
 
-  // lock：区域正文哈希（不含 HINT）+ overlay
-  const nextLock = { version: 1, regions: {}, overlays: lock.overlays };
+  // lock：区域正文哈希（不含 HINT）+ overlay（配置里已出现的 URL 自动收敛清理）
+  const configUrls = new Set(cfg.groups.flatMap((group) => group.items.map((item) => item.url.replace(/\/+$/, '').toLowerCase())));
+  const cleanedOverlays = {};
+  for (const [groupId, list] of Object.entries(lock.overlays)) {
+    const kept = (Array.isArray(list) ? list : []).filter((entry) => !configUrls.has(String(entry.url || '').replace(/\/+$/, '').toLowerCase()));
+    if (kept.length > 0) cleanedOverlays[groupId] = kept;
+  }
+  const nextLock = { version: 1, regions: {}, overlays: cleanedOverlays };
   for (const readme of finalReadmes) {
     const doc = parseReadme(readme.nextText);
     nextLock.regions[readme.file] = {};

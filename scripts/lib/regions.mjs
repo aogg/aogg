@@ -179,6 +179,11 @@ export function applyPlan(doc, { bodies, prune = new Set(), insert = [] }) {
     }
     if (prune.has(region.key)) {
       i = region.end + 1;
+      // 删除区域后，把它两侧的空行收敛为最多一个（只影响被删区域附近）
+      let tail = out.length;
+      while (tail > 0 && out[tail - 1] === '') tail -= 1;
+      if (tail > 0 && tail < out.length) out.length = tail + 1;
+      while (i < doc.lines.length && doc.lines[i] === '') i += 1;
       continue;
     }
     if (bodies.has(region.key)) {

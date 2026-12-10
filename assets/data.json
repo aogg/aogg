@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-09T16:53:18.942Z",
+  "generatedAt": "2026-12-10T08:04:35.807Z",
   "user": {
     "login": "aogg",
-    "publicRepos": 60,
+    "publicRepos": 61,
     "followers": 2,
     "createdAt": "2014-10-02T14:56:38Z"
   },
@@ -115,6 +115,12 @@
       "stars": 0,
       "description": "opencode-to-openai"
     },
+    "dsh-genui-a2ui": {
+      "name": "dsh-genui-a2ui",
+      "url": "https://github.com/aogg/dsh-genui-a2ui",
+      "stars": 0,
+      "description": "aogg定制   基于 Google A2UI 1.0 标准的 DeepSeek Harness 生成式交互界面插件 —— 对话内原生流式渲染 64 种交互组件、26 类动态图表、Mermaid 架构图、0ms 实时测算与高危审批门禁。"
+    },
     "dsh-vault-wall": {
       "name": "dsh-vault-wall",
       "url": "https://github.com/aogg/dsh-vault-wall",
@@ -127,8 +133,8 @@
     "sqlLogProxy"
   ],
   "activity": {
-    "publicEvents": 89,
-    "totalPushes": 50,
+    "publicEvents": 88,
+    "totalPushes": 48,
     "peakHourUtc8": 11,
     "hourHistogram": [
       0,
@@ -140,7 +146,7 @@
       0,
       0,
       0,
-      8,
+      7,
       1,
       9,
       2,
@@ -151,7 +157,7 @@
       4,
       6,
       3,
-      3,
+      2,
       0,
       1,
       0
@@ -281,9 +287,9 @@
   },
   "contrib": {
     "mode": "graphql",
-    "totalThisYear": 1120,
+    "totalThisYear": 1122,
     "longestStreak": 6,
-    "activeDays": 164,
+    "activeDays": 165,
     "weeks": [
       [
         {
@@ -2232,8 +2238,8 @@
         },
         {
           "date": "2026-12-10",
-          "count": 0,
-          "level": 0
+          "count": 2,
+          "level": 1
         },
         null,
         null

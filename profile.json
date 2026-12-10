@@ -118,6 +118,9 @@
           "repo": "opencode-to-openai"
         },
         {
+          "repo": "dsh-genui-a2ui"
+        },
+        {
           "repo": "dsh-vault-wall",
           "desc": {
             "zh": "DSH 插件：按路径隐藏/拦截敏感文件，给 AI 代理加隐私与人工确认护栏",

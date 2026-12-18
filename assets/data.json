@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T09:57:09.160Z",
+  "generatedAt": "2026-12-18T02:15:59.682Z",
   "user": {
     "login": "aogg",
     "publicRepos": 62,
@@ -79,12 +79,6 @@
       "stars": 0,
       "description": "aogg修改   A git panel inside the DSH session: repository chip, branch tree, commit graph, working tree and commit detail, Settings page, and 8 git model tools."
     },
-    "sniproxy": {
-      "name": "SNIProxy",
-      "url": "https://github.com/aogg/SNIProxy",
-      "stars": 0,
-      "description": "根据dns返回的多个host自动重试   https://github.com/XIU2/SNIProxy  🧷 自用的简单 SNIProxy（常用于网站负载均衡、基于域名(SNI)的端口转发等"
-    },
     "dsh-better-sidebar": {
       "name": "DSH-better-sidebar",
       "url": "https://github.com/aogg/DSH-better-sidebar",
@@ -103,11 +97,23 @@
       "stars": 0,
       "description": "aogg定制，，，通过扫码或机器人凭据把IM机器人接入DeepSeek Harness（支持飞书、微信、钉钉、企业微信、QQ、Slack、Telegram、Discord和WhatsApp）。 Connect IM bots to DeepSeek Harness via QR code or credentials (9 channels)."
     },
-    "webai2api": {
-      "name": "WebAI2API",
-      "url": "https://github.com/aogg/WebAI2API",
+    "dsh-genui-a2ui": {
+      "name": "dsh-genui-a2ui",
+      "url": "https://github.com/aogg/dsh-genui-a2ui",
       "stars": 0,
-      "description": "aogg 定制 WebAI2API: 基于 Camoufox 的网页 AI 转 API 工具，支持 LMArena/Gemini等，多窗口并发与账号隔离。 | Web AI to OpenAI API via Camoufox. Supports LMArena/Gemini and more, multi-window concurrency & account isolation."
+      "description": "aogg定制   基于 Google A2UI 1.0 标准的 DeepSeek Harness 生成式交互界面插件 —— 对话内原生流式渲染 64 种交互组件、26 类动态图表、Mermaid 架构图、0ms 实时测算与高危审批门禁。"
+    },
+    "dsh-ssh-workspace": {
+      "name": "dsh-ssh-workspace",
+      "url": "https://github.com/aogg/dsh-ssh-workspace",
+      "stars": 0,
+      "description": "aogg定制，最少支持局域网  通过SSH方式，将远程主机的文件夹当成DSH的工作区，不需要手动同步、不需要挂载驱动、不需要装任何第三方文件系统。Use a directory on an SSH host as a DSH workspace — hosts management, directory browser, five agent tools."
+    },
+    "dsh-vault-wall": {
+      "name": "dsh-vault-wall",
+      "url": "https://github.com/aogg/dsh-vault-wall",
+      "stars": 0,
+      "description": "aogg定制  DSH (DeepSeek Harness) plugin that hides or blocks sensitive filesystem paths from AI agents — privacy, sandboxing, guardrails & human-in-the-loop approval for Node.js"
     },
     "opencode-to-openai": {
       "name": "opencode-to-openai",
@@ -115,17 +121,17 @@
       "stars": 0,
       "description": "opencode-to-openai"
     },
-    "dsh-genui-a2ui": {
-      "name": "dsh-genui-a2ui",
-      "url": "https://github.com/aogg/dsh-genui-a2ui",
+    "webai2api": {
+      "name": "WebAI2API",
+      "url": "https://github.com/aogg/WebAI2API",
       "stars": 0,
-      "description": "aogg定制   基于 Google A2UI 1.0 标准的 DeepSeek Harness 生成式交互界面插件 —— 对话内原生流式渲染 64 种交互组件、26 类动态图表、Mermaid 架构图、0ms 实时测算与高危审批门禁。"
+      "description": "aogg 定制 WebAI2API: 基于 Camoufox 的网页 AI 转 API 工具，支持 LMArena/Gemini等，多窗口并发与账号隔离。 | Web AI to OpenAI API via Camoufox. Supports LMArena/Gemini and more, multi-window concurrency & account isolation."
     },
-    "dsh-vault-wall": {
-      "name": "dsh-vault-wall",
-      "url": "https://github.com/aogg/dsh-vault-wall",
+    "sniproxy": {
+      "name": "SNIProxy",
+      "url": "https://github.com/aogg/SNIProxy",
       "stars": 0,
-      "description": "aogg定制  DSH (DeepSeek Harness) plugin that hides or blocks sensitive filesystem paths from AI agents — privacy, sandboxing, guardrails & human-in-the-loop approval for Node.js"
+      "description": "根据dns返回的多个host自动重试   https://github.com/XIU2/SNIProxy  🧷 自用的简单 SNIProxy（常用于网站负载均衡、基于域名(SNI)的端口转发等"
     }
   },
   "starsTotal": 22,
@@ -133,7 +139,7 @@
     "sqlLogProxy"
   ],
   "activity": {
-    "publicEvents": 117,
+    "publicEvents": 119,
     "totalPushes": 39,
     "peakHourUtc8": 9,
     "hourHistogram": [
@@ -163,10 +169,6 @@
       1
     ],
     "bars30": [
-      {
-        "date": "2026-11-18",
-        "commits": 0
-      },
       {
         "date": "2026-11-19",
         "commits": 0
@@ -282,14 +284,18 @@
       {
         "date": "2026-12-17",
         "commits": 0
+      },
+      {
+        "date": "2026-12-18",
+        "commits": 0
       }
     ]
   },
   "contrib": {
     "mode": "graphql",
-    "totalThisYear": 1151,
+    "totalThisYear": 1153,
     "longestStreak": 6,
-    "activeDays": 167,
+    "activeDays": 168,
     "weeks": [
       [
         {
@@ -2241,7 +2247,11 @@
           "count": 3,
           "level": 2
         },
-        null,
+        {
+          "date": "2026-12-18",
+          "count": 2,
+          "level": 1
+        },
         null
       ]
     ],

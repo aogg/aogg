@@ -97,6 +97,9 @@
       "order": 2,
       "items": [
         {
+          "repo": "deepseek-harness-rs"
+        },
+        {
           "repo": "dsh-git-idea"
         },
         {

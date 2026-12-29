@@ -62,6 +62,7 @@
   <a href="https://github.com/aogg/opencode-to-openai"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/fork-opencode-to-openai-dark.svg"><img alt="Fork opencode-to-openai — opencode-to-openai" src="./assets/cards/fork-opencode-to-openai-light.svg" width="300"></picture></a>
   <a href="https://github.com/aogg/WebAI2API"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/fork-WebAI2API-dark.svg"><img alt="Fork WebAI2API — aogg 定制 WebAI2API: 基于 Camoufox 的网页 AI 转 API 工具，支持 LMArena/Gemini等，多窗口并发与账号隔离。 | Web AI to OpenAI API via Camoufox. Supports LMArena/Gemini and more, multi-window concurrency &amp; account isolation." src="./assets/cards/fork-WebAI2API-light.svg" width="300"></picture></a>
   <a href="https://github.com/aogg/SNIProxy"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/fork-SNIProxy-dark.svg"><img alt="Fork SNIProxy — 根据dns返回的多个host自动重试   https://github.com/XIU2/SNIProxy  🧷 自用的简单 SNIProxy（常用于网站负载均衡、基于域名(SNI)的端口转发等" src="./assets/cards/fork-SNIProxy-light.svg" width="300"></picture></a>
+  <a href="https://github.com/aogg/php-lsp"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/fork-php-lsp-dark.svg"><img alt="Fork php-lsp — aogg定制  A high-performance PHP language server written in Rust." src="./assets/cards/fork-php-lsp-light.svg" width="300"></picture></a>
 </div>
 <!-- profile:group:fork:end -->
 

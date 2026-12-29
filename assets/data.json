@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T11:40:05.996Z",
+  "generatedAt": "2026-12-29T11:09:02.212Z",
   "user": {
     "login": "aogg",
     "publicRepos": 64,
@@ -138,6 +138,12 @@
       "url": "https://github.com/aogg/SNIProxy",
       "stars": 0,
       "description": "根据dns返回的多个host自动重试   https://github.com/XIU2/SNIProxy  🧷 自用的简单 SNIProxy（常用于网站负载均衡、基于域名(SNI)的端口转发等"
+    },
+    "php-lsp": {
+      "name": "php-lsp",
+      "url": "https://github.com/aogg/php-lsp",
+      "stars": 0,
+      "description": "aogg定制  A high-performance PHP language server written in Rust."
     }
   },
   "starsTotal": 22,
@@ -145,27 +151,27 @@
     "sqlLogProxy"
   ],
   "activity": {
-    "publicEvents": 188,
-    "totalPushes": 63,
+    "publicEvents": 193,
+    "totalPushes": 68,
     "peakHourUtc8": 15,
     "hourHistogram": [
       0,
-      4,
+      5,
+      0,
+      1,
       0,
       1,
       0,
       0,
       0,
-      0,
-      0,
       7,
       2,
-      5,
+      4,
       2,
-      2,
-      2,
+      3,
+      4,
       11,
-      10,
+      11,
       5,
       4,
       2,
@@ -175,10 +181,6 @@
       1
     ],
     "bars30": [
-      {
-        "date": "2026-11-29",
-        "commits": 0
-      },
       {
         "date": "2026-11-30",
         "commits": 1
@@ -289,19 +291,23 @@
       },
       {
         "date": "2026-12-27",
-        "commits": 0
+        "commits": 1
       },
       {
         "date": "2026-12-28",
-        "commits": 0
+        "commits": 4
+      },
+      {
+        "date": "2026-12-29",
+        "commits": 1
       }
     ]
   },
   "contrib": {
     "mode": "graphql",
-    "totalThisYear": 1162,
+    "totalThisYear": 1187,
     "longestStreak": 13,
-    "activeDays": 171,
+    "activeDays": 172,
     "weeks": [
       [
         {
@@ -406,7 +412,7 @@
         {
           "date": "2026-01-16",
           "count": 10,
-          "level": 4
+          "level": 3
         },
         {
           "date": "2026-01-17",
@@ -1363,7 +1369,7 @@
         {
           "date": "2026-07-16",
           "count": 10,
-          "level": 4
+          "level": 3
         },
         {
           "date": "2026-07-17",
@@ -1506,7 +1512,7 @@
         {
           "date": "2026-08-12",
           "count": 10,
-          "level": 4
+          "level": 3
         },
         {
           "date": "2026-08-13",
@@ -1548,7 +1554,7 @@
         {
           "date": "2026-08-20",
           "count": 10,
-          "level": 4
+          "level": 3
         },
         {
           "date": "2026-08-21",
@@ -2172,7 +2178,7 @@
         {
           "date": "2026-12-16",
           "count": 10,
-          "level": 4
+          "level": 3
         },
         {
           "date": "2026-12-17",
@@ -2214,7 +2220,7 @@
         {
           "date": "2026-12-24",
           "count": 10,
-          "level": 4
+          "level": 3
         },
         {
           "date": "2026-12-25",
@@ -2235,10 +2241,14 @@
         },
         {
           "date": "2026-12-28",
-          "count": 6,
+          "count": 8,
           "level": 3
         },
-        null,
+        {
+          "date": "2026-12-29",
+          "count": 23,
+          "level": 4
+        },
         null,
         null,
         null,
@@ -2249,7 +2259,7 @@
       0,
       2,
       4,
-      9,
+      10,
       40
     ]
   }

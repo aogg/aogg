@@ -132,6 +132,9 @@
         },
         {
           "repo": "SNIProxy"
+        },
+        {
+          "repo": "php-lsp"
         }
       ]
     }
